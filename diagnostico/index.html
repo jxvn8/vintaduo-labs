@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico grátis · Quanto tempo seu negócio perde com tarefa repetida? | Vintaduo Labs</title>
+<meta name="description" content="Responda 8 perguntas rápidas e descubra quantas horas por mês seu negócio perde com tarefa repetida e o que dá para automatizar. Grátis, em 1 minuto.">
+<link rel="canonical" href="https://labs.vintaduo.com.br/diagnostico/">
+<meta name="theme-color" content="#0E1726">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vintaduo Labs">
+<meta property="og:title" content="Quanto tempo seu negócio perde com tarefa repetida?">
+<meta property="og:description" content="Diagnóstico grátis em 1 minuto. Descubra o que dá para automatizar no seu negócio.">
+<meta property="og:url" content="https://labs.vintaduo.com.br/diagnostico/">
+<meta property="og:image" content="https://labs.vintaduo.com.br/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1726'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23C6F432'%3EVL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1726;--lime:#C6F432;--bg:#F6F5F1;--line:#E3E1D9;--muted:#5B6476}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:20px 20px 48px;min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 20px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--navy)}
+.logo span{background:var(--lime);padding:2px 8px;margin-left:6px;border-radius:6px}
+.count{font-size:13px;color:var(--muted);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.step{display:none;animation:in .3s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;background:var(--lime);padding:4px 10px;border-radius:99px;margin-bottom:16px}
+.intro h1{font-size:34px;margin-bottom:14px}
+.intro p.lead{font-size:17px;color:#33415C;margin-bottom:24px}
+.ticks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;font-size:15px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li:before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23C6F432' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;margin-top:1px}
+h2.q{font-size:25px;margin-bottom:8px}
+.hint{font-size:14px;color:var(--muted);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:#B9BDC7}
+.opt:active{transform:scale(.99)}
+.opt .box{flex:0 0 22px;height:22px;border:1.5px solid #B9BDC7;border-radius:50%;display:grid;place-items:center}
+.opt.multi .box{border-radius:6px}
+.opt.sel{border-color:var(--navy);background:#EEF0F4}
+.opt.sel .box{background:var(--navy);border-color:var(--navy)}
+.opt.sel .box:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.opt.multi.sel .box:after{width:10px;height:6px;border-radius:0;background:none;border-left:2.2px solid var(--lime);border-bottom:2.2px solid var(--lime);transform:rotate(-45deg) translate(1px,-1px)}
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.in{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 14px;font-size:16px;outline:none;transition:border-color .15s}
+.in:focus{border-color:var(--navy)}
+textarea.in{min-height:110px;resize:vertical}
+.field{margin-bottom:14px}
+.err{color:#B42318;font-size:13px;margin-top:6px;display:none}
+.nav{display:flex;gap:10px;margin-top:24px;align-items:center}
+.btn{appearance:none;border:0;border-radius:14px;padding:16px 22px;font-size:16px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;flex:1;transition:opacity .15s}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.back{background:none;border:0;padding:12px 6px;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer}
+.small{font-size:12.5px;color:var(--muted);margin-top:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.res-card{background:var(--navy);color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:18px}
+.res-card .k{font-size:14px;color:#C9CFDA;margin-bottom:6px}
+.res-card .big{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;line-height:1;color:var(--lime)}
+.res-card .big small{font-size:20px;color:#fff;margin-left:6px}
+.res-card p.sub{margin-top:12px;font-size:15px;color:#E6E9EF}
+.sol{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:10px}
+.sol h3{font-size:18px;margin-bottom:6px}
+.sol p{font-size:15px;color:#33415C}
+.next{margin-top:22px}
+.next h2{font-size:24px;margin-bottom:8px}
+.next p{color:#33415C;margin-bottom:16px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.who{display:flex;gap:14px;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.who p{font-size:14px;color:#33415C}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (min-width:700px){.intro h1{font-size:44px}h2.q{font-size:30px}.wrap{padding-top:32px}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <a class="logo" href="/">Vintaduo<span>Labs</span></a>
+  <div class="count" id="count"></div>
+</header>
+<div class="bar" id="bar" hidden><i id="barFill"></i></div>
+
+<form id="quiz" novalidate>
+
+<!-- 0. Abertura -->
+<section class="step on intro" data-step="0">
+  <span class="eyebrow">Diagnóstico grátis · 1 minuto</span>
+  <h1>Quantas horas seu negócio perde com tarefa repetida?</h1>
+  <p class="lead">Responda 8 perguntas rápidas. No final você vê quanto tempo está indo embora e o que dá para automatizar no seu caso.</p>
+  <ul class="ticks">
+    <li>Serve para qualquer negócio: loja, salão, restaurante, oficina, escritório</li>
+    <li>Resultado na hora, sem cadastro chato</li>
+    <li>Se fizer sentido, eu vou até o seu negócio sem custo</li>
+  </ul>
+  <button type="button" class="btn lime" data-next>Começar o diagnóstico</button>
+</section>
+
+<!-- 1. Tipo -->
+<section class="step" data-step="1" data-name="tipo" data-type="single">
+  <h2 class="q">Que tipo de negócio você tem?</h2>
+  <p class="hint">Escolha o mais próximo.</p>
+  <div class="opts">
+    <button type="button" class="opt" data-v="Loja ou comércio"><span class="box"></span>Loja ou comércio</button>
+    <button type="button" class="opt" data-v="Alimentação"><span class="box"></span>Alimentação (restaurante, lanchonete, delivery)</button>
+    <button type="button" class="opt" data-v="Beleza, estética ou saúde"><span class="box"></span>Beleza, estética ou saúde</button>
+    <button type="button" class="opt" data-v="Oficina ou serviço técnico"><span class="box"></span>Oficina ou serviço técnico</button>
+    <button type="button" class="opt" data-v="Escritório"><span class="box"></span>Escritório (contabilidade, advocacia, imobiliária, seguros)</button>
+    <button type="button" class="opt" data-v="Outro"><span class="box"></span>Outro</button>
+  </div>
+</section>
+
+<!-- 2. Equipe -->
+<section class="step" data-step="2" data-name="equipe" data-type="single">
+  <h2 class="q">Quantas pessoas trabalham com você?</h2>
+  <p class="hint">Contando você.</p>
+  <div class="opts">
+    <button type="button" class="opt" data-v="Só eu" data-p="0"><span class="box"></span>Só eu</button>
+    <button type="button" class="opt" data-v="2 a 5" data-p="1"><span class="box"></span>2 a 5</button>
+    <button type="button" class="opt" data-v="6 a 15" data-p="2"><span class="box"></span>6 a 15</button>
+    <button type="button" class="opt" data-v="Mais de 15" data-p="2"><span class="box"></span>Mais de 15</button>
+  </div>
+</section>
+
+<!-- 3. Áreas -->
+<section class="step" data-step="3" data-name="areas" data-type="multi">
+  <h2 class="q">Onde vocês mais perdem tempo?</h2>
+  <p class="hint">Pode marcar mais de uma.</p>
+  <div class="opts">
+    <button type="button" class="opt multi" data-v="whatsapp"><span class="box"></span>Respondendo WhatsApp e direct</button>
+    <button type="button" class="opt multi" data-v="agenda"><span class="box"></span>Agendando e confirmando horários</button>
+    <button type="button" class="opt multi" data-v="documentos"><span class="box"></span>Digitando documentos, notas e planilhas</button>
+    <button type="button" class="opt multi" data-v="financeiro"><span class="box"></span>Conferindo caixa e financeiro</button>
+    <button type="button" class="opt multi" data-v="relatorios"><span class="box"></span>Montando relatório e controle</button>
+    <button type="button" class="opt multi" data-v="clientes"><span class="box"></span>Correndo atrás de cliente novo</button>
+  </div>
+  <div class="nav"><button type="button" class="back" data-back>← Voltar</button><button type="button" class="btn" data-next disabled>Continuar</button></div>
+</section>
+
+<!-- 4. Horas -->
+<section class="step" data-step="4" data-name="horas" data-type="single">
+  <h2 class="q">Quantas horas por semana vão nisso?</h2>
+  <p class="hint">Somando você e a equipe. Um chute serve.</p>
+  <div class="opts">
+    <button type="button" class="opt" data-v="Menos de 2" data-h="1.5" data-p="0"><span class="box"></span>Menos de 2 horas</button>
+    <button type="button" class="opt" data-v="2 a 5" data-h="3.5" data-p="1"><span class="box"></span>2 a 5 horas</button>
+    <button type="button" class="opt" data-v="5 a 10" data-h="7.5" data-p="2"><span class="box"></span>5 a 10 horas</button>
+    <button type="button" class="opt" data-v="Mais de 10" data-h="12" data-p="3"><span class="box"></span>Mais de 10 horas</button>
+  </div>
+</section>
+
+<!-- 5. Como faz -->
+<section class="step" data-step="5" data-name="hoje" data-type="single">
+  <h2 class="q">Como isso é feito hoje?</h2>
+  <p class="hint">O que mais se parece com a sua rotina.</p>
+  <div class="opts">
+    <button type="button" class="opt" data-v="Papel ou caderno" data-p="1"><span class="box"></span>No papel ou no caderno</button>
+    <button type="button" class="opt" data-v="Planilha" data-p="1"><span class="box"></span>Em planilha</button>
+    <button type="button" class="opt" data-v="Sistema, mas copio coisa na mão" data-p="2"><span class="box"></span>Tenho sistema, mas ainda copio coisa na mão</button>
+    <button type="button" class="opt" data-v="Sistema e funciona bem" data-p="0"><span class="box"></span>Tenho sistema e funciona bem</button>
+  </div>
+</section>
+
+<!-- 6. Dor aberta -->
+<section class="step" data-step="6" data-name="incomoda" data-type="text">
+  <h2 class="q">O que mais te incomoda no dia a dia do negócio?</h2>
+  <p class="hint">Escreva do seu jeito. Pode ser uma frase.</p>
+  <textarea class="in" name="incomoda" maxlength="600" placeholder="Ex.: perco muito tempo respondendo as mesmas perguntas no WhatsApp"></textarea>
+  <div class="nav"><button type="button" class="back" data-back>← Voltar</button><button type="button" class="btn" data-next>Continuar</button></div>
+</section>
+
+<!-- 7. Orçamento -->
+<section class="step" data-step="7" data-name="orcamento" data-type="single">
+  <h2 class="q">Se resolvesse isso de vez, quanto você investiria por mês?</h2>
+  <p class="hint">Só para eu te indicar algo que caiba no seu bolso.</p>
+  <div class="opts">
+    <button type="button" class="opt" data-v="Até R$ 200" data-p="0"><span class="box"></span>Até R$ 200</button>
+    <button type="button" class="opt" data-v="R$ 200 a 500" data-p="1"><span class="box"></span>R$ 200 a R$ 500</button>
+    <button type="button" class="opt" data-v="R$ 500 a 1.500" data-p="2"><span class="box"></span>R$ 500 a R$ 1.500</button>
+    <button type="button" class="opt" data-v="Mais de R$ 1.500" data-p="3"><span class="box"></span>Mais de R$ 1.500</button>
+    <button type="button" class="opt" data-v="Não sei" data-p="1"><span class="box"></span>Ainda não sei</button>
+  </div>
+</section>
+
+<!-- 8. Contato -->
+<section class="step" data-step="8" data-type="contact">
+  <h2 class="q">Para onde eu mando o seu diagnóstico?</h2>
+  <p class="hint">O resultado aparece na próxima tela. Eu também te chamo no WhatsApp para tirar dúvidas.</p>
+  <div class="field"><label class="f" for="nome">Seu nome</label><input class="in" id="nome" name="nome" autocomplete="given-name" maxlength="80" required><div class="err">Coloque seu nome.</div></div>
+  <div class="field"><label class="f" for="negocio">Nome do negócio</label><input class="in" id="negocio" name="negocio" autocomplete="organization" maxlength="100" required><div class="err">Coloque o nome do negócio.</div></div>
+  <div class="field"><label class="f" for="whats">WhatsApp com DDD</label><input class="in" id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(21) 99999-9999" maxlength="16" required><div class="err">Confira o número com DDD.</div></div>
+  <div class="field"><label class="f" for="bairro">Bairro e cidade</label><input class="in" id="bairro" name="bairro" maxlength="80" placeholder="Ex.: Vila da Penha, Rio de Janeiro" required><div class="err">Coloque o bairro.</div></div>
+  <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="nav"><button type="button" class="back" data-back>← Voltar</button><button type="submit" class="btn lime" id="send">Ver meu diagnóstico</button></div>
+  <p class="small">Seus dados ficam só comigo e servem para eu te mandar o diagnóstico. Nada de lista de spam.</p>
+</section>
+
+<!-- 9. Resultado -->
+<section class="step" data-step="9" id="resultado">
+  <div class="res-card">
+    <div class="k" id="rHello">Seu diagnóstico</div>
+    <div class="big"><span id="rHoras">0</span><small>horas por mês</small></div>
+    <p class="sub" id="rSub">É o tempo que vai em tarefa repetida, pelas suas respostas.</p>
+  </div>
+  <h2 class="q" style="font-size:22px;margin:22px 0 12px">O que dá para automatizar no seu caso</h2>
+  <div id="rSols"></div>
+  <div class="next">
+    <h2>Próximo passo: diagnóstico no seu negócio, sem custo</h2>
+    <p id="rNext">Eu vou até aí, vejo a rotina de perto e te mostro exatamente o que dá para tirar da sua mão. Sem compromisso.</p>
+    <a class="btn lime wa" id="rWa" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Quero o diagnóstico no meu negócio
+    </a>
+  </div>
+  <div class="who">
+    <img src="/assets/juan-premio.jpg" alt="Juan, da Vintaduo Labs" loading="lazy">
+    <p><strong>Juan · Vintaduo Labs</strong><br>Engenheiro de dados sênior, ex-tech lead, 8 anos em tecnologia e dono de negócio aqui no Rio.</p>
+  </div>
+</section>
+
+</form>
+</main>
+
+<script>
+(function(){
+  // URL do app da web do Google Apps Script que grava na aba "Quiz"
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyzjRMRvn45HcagpJb1aEY3M5pqt-rjeudlPzFFeWS25tbsWKKJw7UFANCJ3_O-Oeff7g/exec";
+  var WHATS = "5521987148119";
+  var TOTAL = 8;
+
+  var SOLS = {
+    whatsapp:   ["Atendimento com IA no WhatsApp", "Um assistente que responde preço, dúvida e horário na hora, 24h, e só te chama quando precisa de você."],
+    agenda:     ["Agenda online com confirmação automática", "O cliente marca sozinho pelo link, recebe lembrete e confirma. Menos falta, menos troca de mensagem."],
+    documentos: ["Robô que lê documentos e preenche tudo", "Nota, extrato, contrato ou comprovante entram e saem organizados em planilha ou no seu sistema, sem digitar."],
+    financeiro: ["Caixa conferido sozinho", "Vendas, maquininha e Pix batidos automaticamente, com um resumo do dia no seu WhatsApp."],
+    relatorios: ["Relatórios que se montam sozinhos", "Os números que importam chegam prontos no seu celular toda semana, sem abrir planilha."],
+    clientes:   ["Conteúdo e marketing com IA", "Posts, respostas e campanhas preparados com IA para trazer cliente novo sem tomar o seu dia."]
+  };
+  var LABEL = {whatsapp:"WhatsApp e direct",agenda:"agenda",documentos:"documentos e planilhas",financeiro:"caixa e financeiro",relatorios:"relatórios",clientes:"captação de clientes"};
+
+  var form = document.getElementById("quiz");
+  var steps = [].slice.call(form.querySelectorAll(".step"));
+  var bar = document.getElementById("bar"), fill = document.getElementById("barFill"), count = document.getElementById("count");
+  var ans = {areas: []}, pts = {}, horasSemana = 0, cur = 0;
+
+  var qs = new URLSearchParams(location.search);
+  var utm = {source: qs.get("utm_source")||"", campaign: qs.get("utm_campaign")||"", content: qs.get("utm_content")||""};
+  if (!utm.source && document.referrer && document.referrer.indexOf(location.host) === -1) {
+    try { utm.source = new URL(document.referrer).hostname; } catch(e) {}
+  }
+  if (!utm.source) utm.source = "direto";
+
+  function show(i){
+    steps[cur].classList.remove("on");
+    cur = i;
+    steps[cur].classList.add("on");
+    var q = Math.min(i, TOTAL);
+    bar.hidden = (i === 0 || i > TOTAL);
+    fill.style.width = (q / TOTAL * 100) + "%";
+    count.textContent = (i >= 1 && i <= TOTAL) ? ("Pergunta " + i + " de " + TOTAL) : "";
+    window.scrollTo({top: 0, behavior: "smooth"});
+    var f = steps[cur].querySelector("input:not(.hp),textarea");
+    if (f && window.matchMedia("(min-width:700px)").matches) setTimeout(function(){ f.focus(); }, 320);
+  }
+
+  form.addEventListener("click", function(e){
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.hasAttribute("data-next")) { show(cur + 1); return; }
+    if (t.hasAttribute("data-back")) { show(cur - 1); return; }
+    if (!t.classList.contains("opt")) return;
+    var st = t.closest(".step"), name = st.dataset.name, v = t.dataset.v;
+    if (st.dataset.type === "multi") {
+      t.classList.toggle("sel");
+      ans.areas = [].slice.call(st.querySelectorAll(".opt.sel")).map(function(o){ return o.dataset.v; });
+      st.querySelector("[data-next]").disabled = ans.areas.length === 0;
+      return;
+    }
+    [].forEach.call(st.querySelectorAll(".opt"), function(o){ o.classList.remove("sel"); });
+    t.classList.add("sel");
+    ans[name] = v;
+    pts[name] = +(t.dataset.p || 0);
+    if (name === "horas") horasSemana = +t.dataset.h;
+    setTimeout(function(){ show(cur + 1); }, 220);
+  });
+
+  // "Voltar" nas perguntas de uma escolha (menos a primeira)
+  steps.forEach(function(st){
+    if (st.dataset.type === "single" && st.dataset.step !== "1") {
+      var nv = document.createElement("div"); nv.className = "nav";
+      nv.innerHTML = '<button type="button" class="back" data-back>← Voltar</button>';
+      st.appendChild(nv);
+    }
+  });
+  // some com o aviso de erro quando a pessoa corrige
+  form.addEventListener("input", function(e){
+    var er = e.target.parentNode && e.target.parentNode.querySelector(".err");
+    if (er) er.style.display = "none";
+  });
+
+  // máscara do WhatsApp
+  var wIn = document.getElementById("whats");
+  wIn.addEventListener("input", function(){
+    var d = wIn.value.replace(/\D/g, "").slice(0, 11), o = d;
+    if (d.length > 2) o = "(" + d.slice(0,2) + ") " + d.slice(2);
+    if (d.length > 7) o = "(" + d.slice(0,2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    wIn.value = o;
+  });
+
+  function valid(){
+    var ok = true;
+    [["nome",2],["negocio",2],["bairro",2]].forEach(function(p){
+      var el = form.elements[p[0]], bad = el.value.trim().length < p[1];
+      el.parentNode.querySelector(".err").style.display = bad ? "block" : "none";
+      if (bad) ok = false;
+    });
+    var d = wIn.value.replace(/\D/g, ""), badW = !(d.length === 10 || d.length === 11);
+    wIn.parentNode.querySelector(".err").style.display = badW ? "block" : "none";
+    if (badW) ok = false;
+    return ok;
+  }
+
+  function interesse(){
+    var s = (pts.equipe||0) + (pts.horas||0) + (pts.hoje||0) + (pts.orcamento||0);
+    return s >= 6 ? "Quente" : (s >= 3 ? "Morno" : "Frio");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!valid()) return;
+    var btn = document.getElementById("send");
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+    ans.incomoda = (form.elements.incomoda.value || "").trim();
+    var horasMes = Math.round(horasSemana * 4);
+    var dados = {
+      nome: form.elements.nome.value.trim(),
+      negocio: form.elements.negocio.value.trim(),
+      whats: wIn.value.replace(/\D/g, ""),
+      bairro: form.elements.bairro.value.trim(),
+      tipo: ans.tipo || "", equipe: ans.equipe || "",
+      areas: ans.areas.map(function(a){ return LABEL[a]; }).join(", "),
+      horas: ans.horas || "", horas_mes: String(horasMes),
+      hoje: ans.hoje || "", incomoda: ans.incomoda, orcamento: ans.orcamento || "",
+      interesse: interesse(),
+      utm_source: utm.source, utm_campaign: utm.campaign, utm_content: utm.content,
+      site: form.elements.site.value
+    };
+    var body = new URLSearchParams(dados);
+    var done = false;
+    function finish(){ if (done) return; done = true; resultado(dados, horasMes); }
+    if (ENDPOINT.indexOf("https://") === 0) {
+      fetch(ENDPOINT, {method: "POST", mode: "no-cors", body: body, keepalive: true}).then(finish, finish);
+      setTimeout(finish, 2500);
+    } else { finish(); }
+    if (window.fbq) { try { fbq("track", "Lead"); } catch(err) {} }
+  });
+
+  function resultado(d, horasMes){
+    document.getElementById("rHello").textContent = "Diagnóstico de " + d.negocio;
+    document.getElementById("rHoras").textContent = horasMes;
+    var dias = Math.round(horasMes / 8);
+    document.getElementById("rSub").textContent = "Pelas suas respostas, é o tempo que vai todo mês em tarefa repetida." +
+      (dias >= 2 ? " Dá uns " + dias + " dias inteiros de trabalho de uma pessoa." : "");
+    var box = document.getElementById("rSols"); box.innerHTML = "";
+    ans.areas.slice(0, 3).forEach(function(a){
+      var s = SOLS[a], div = document.createElement("div");
+      div.className = "sol";
+      div.innerHTML = "<h3></h3><p></p>";
+      div.querySelector("h3").textContent = s[0];
+      div.querySelector("p").textContent = s[1];
+      box.appendChild(div);
+    });
+    var msg = "Oi, Juan! Fiz o diagnóstico da Vintaduo Labs.\n" +
+      "Sou " + d.nome + ", da " + d.negocio + " (" + d.bairro + ").\n" +
+      "Perco tempo com: " + d.areas + " (" + d.horas + " h por semana).\n" +
+      "Quero marcar o diagnóstico no meu negócio.";
+    document.getElementById("rWa").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+    show(TOTAL + 1);
+  }
+})();
+</script>
+</body>
+</html>
