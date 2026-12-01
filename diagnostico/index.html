@@ -86,6 +86,17 @@ textarea.in{min-height:110px;resize:vertical}
 @media (min-width:700px){.intro h1{font-size:44px}h2.q{font-size:30px}.wrap{padding-top:32px}}
 @media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','829972280211343');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=829972280211343&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body>
 <main class="wrap">
@@ -206,7 +217,7 @@ textarea.in{min-height:110px;resize:vertical}
   <div class="field"><label class="f" for="bairro">Bairro e cidade</label><input class="in" id="bairro" name="bairro" maxlength="80" placeholder="Ex.: Vila da Penha, Rio de Janeiro" required><div class="err">Coloque o bairro.</div></div>
   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="nav"><button type="button" class="back" data-back>← Voltar</button><button type="submit" class="btn lime" id="send">Ver meu diagnóstico</button></div>
-  <p class="small">Seus dados ficam só comigo e servem para eu te mandar o diagnóstico. Nada de lista de spam.</p>
+  <p class="small">Seus dados ficam só comigo e servem para eu te mandar o diagnóstico. Nada de lista de spam. Esta página usa o pixel da Meta para medir os anúncios.</p>
 </section>
 
 <!-- 9. Resultado -->
@@ -280,7 +291,7 @@ textarea.in{min-height:110px;resize:vertical}
   form.addEventListener("click", function(e){
     var t = e.target.closest("button");
     if (!t) return;
-    if (t.hasAttribute("data-next")) { show(cur + 1); return; }
+    if (t.hasAttribute("data-next")) { if (cur === 0 && window.fbq) { try { fbq("trackCustom", "IniciouDiagnostico"); } catch(err) {} } show(cur + 1); return; }
     if (t.hasAttribute("data-back")) { show(cur - 1); return; }
     if (!t.classList.contains("opt")) return;
     var st = t.closest(".step"), name = st.dataset.name, v = t.dataset.v;
