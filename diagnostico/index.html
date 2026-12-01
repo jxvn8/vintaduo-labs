@@ -149,7 +149,7 @@ fbq('init','829972280211343');fbq('track','PageView');
 
 <!-- 3. Áreas -->
 <section class="step" data-step="3" data-name="areas" data-type="multi">
-  <h2 class="q">Onde vocês mais perdem tempo?</h2>
+  <h2 class="q">Onde vocês mais perdem tempo (ou cliente)?</h2>
   <p class="hint">Pode marcar mais de uma.</p>
   <div class="opts">
     <button type="button" class="opt multi" data-v="whatsapp"><span class="box"></span>Respondendo WhatsApp e direct</button>
@@ -158,6 +158,9 @@ fbq('init','829972280211343');fbq('track','PageView');
     <button type="button" class="opt multi" data-v="financeiro"><span class="box"></span>Conferindo caixa e financeiro</button>
     <button type="button" class="opt multi" data-v="relatorios"><span class="box"></span>Montando relatório e controle</button>
     <button type="button" class="opt multi" data-v="clientes"><span class="box"></span>Correndo atrás de cliente novo</button>
+    <button type="button" class="opt multi" data-v="processos"><span class="box"></span>Copiando dado de um lugar pro outro</button>
+    <button type="button" class="opt multi" data-v="formularios"><span class="box"></span>Recebendo cadastro, pedido ou ficha no papel ou no WhatsApp</button>
+    <button type="button" class="opt multi" data-v="site"><span class="box"></span>Não tenho site ou página que traga cliente</button>
   </div>
   <div class="nav"><button type="button" class="back" data-back>← Voltar</button><button type="button" class="btn" data-next disabled>Continuar</button></div>
 </section>
@@ -259,9 +262,12 @@ fbq('init','829972280211343');fbq('track','PageView');
     documentos: ["Robô que lê documentos e preenche tudo", "Nota, extrato, contrato ou comprovante entram e saem organizados em planilha ou no seu sistema, sem digitar."],
     financeiro: ["Caixa conferido sozinho", "Vendas, maquininha e Pix batidos automaticamente, com um resumo do dia no seu WhatsApp."],
     relatorios: ["Relatórios que se montam sozinhos", "Os números que importam chegam prontos no seu celular toda semana, sem abrir planilha."],
-    clientes:   ["Conteúdo e marketing com IA", "Posts, respostas e campanhas preparados com IA para trazer cliente novo sem tomar o seu dia."]
+    clientes:   ["Conteúdo e marketing com IA", "Posts, respostas e campanhas preparados com IA para trazer cliente novo sem tomar o seu dia."],
+    processos:  ["Processo automatizado de ponta a ponta", "O que hoje alguém copia e cola entre sistema, planilha e WhatsApp passa a acontecer sozinho, sem erro de digitação."],
+    formularios:["Formulário online que já organiza tudo", "O cliente preenche pelo celular, os dados caem prontos na planilha ou no sistema e o documento sai gerado."],
+    site:       ["Landing page que vira cliente", "Uma página rápida do seu negócio, com WhatsApp e formulário integrados, pronta para receber anúncio e Google."]
   };
-  var LABEL = {whatsapp:"WhatsApp e direct",agenda:"agenda",documentos:"documentos e planilhas",financeiro:"caixa e financeiro",relatorios:"relatórios",clientes:"captação de clientes"};
+  var LABEL = {whatsapp:"WhatsApp e direct",agenda:"agenda",documentos:"documentos e planilhas",financeiro:"caixa e financeiro",relatorios:"relatórios",clientes:"captação de clientes",processos:"processos manuais",formularios:"formulários e cadastros",site:"site / landing page"};
 
   var form = document.getElementById("quiz");
   var steps = [].slice.call(form.querySelectorAll(".step"));
