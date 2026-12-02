@@ -34,6 +34,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .bar i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
 .step{display:none;animation:in .3s ease}
 .step.on{display:block}
+.adhead{margin:4px 0 18px}.adhead .adtitle{font-size:17px;color:#33415C;margin-top:8px;line-height:1.45}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;background:var(--lime);padding:4px 10px;border-radius:99px;margin-bottom:16px}
 .intro h1{font-size:34px;margin-bottom:14px}
@@ -105,6 +106,11 @@ fbq('init','829972280211343');fbq('track','PageView');
   <div class="count" id="count"></div>
 </header>
 <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+
+<div class="adhead" id="adhead" hidden>
+  <span class="eyebrow">Diagnóstico grátis · 1 minuto</span>
+  <p class="adtitle">Descubra quantas horas seu negócio perde por mês e o que dá para automatizar.</p>
+</div>
 
 <form id="quiz" novalidate>
 
@@ -280,11 +286,19 @@ fbq('init','829972280211343');fbq('track','PageView');
     try { utm.source = new URL(document.referrer).hostname; } catch(e) {}
   }
   if (!utm.source) utm.source = "direto";
+  var veioDeAnuncio = !!qs.get("utm_campaign") || !!qs.get("fbclid");
+
+  var comecou = false;
+  function iniciou(){
+    if (comecou) return; comecou = true;
+    if (window.fbq) { try { fbq("trackCustom", "IniciouDiagnostico"); } catch(err) {} }
+  }
 
   function show(i){
     steps[cur].classList.remove("on");
     cur = i;
     steps[cur].classList.add("on");
+    document.getElementById("adhead").hidden = !(veioDeAnuncio && i === 1);
     var q = Math.min(i, TOTAL);
     bar.hidden = (i === 0 || i > TOTAL);
     fill.style.width = (q / TOTAL * 100) + "%";
@@ -294,13 +308,16 @@ fbq('init','829972280211343');fbq('track','PageView');
     if (f && window.matchMedia("(min-width:700px)").matches) setTimeout(function(){ f.focus(); }, 320);
   }
 
+  if (veioDeAnuncio) show(1);
+
   form.addEventListener("click", function(e){
     var t = e.target.closest("button");
     if (!t) return;
-    if (t.hasAttribute("data-next")) { if (cur === 0 && window.fbq) { try { fbq("trackCustom", "IniciouDiagnostico"); } catch(err) {} } show(cur + 1); return; }
+    if (t.hasAttribute("data-next")) { if (cur === 0) iniciou(); show(cur + 1); return; }
     if (t.hasAttribute("data-back")) { show(cur - 1); return; }
     if (!t.classList.contains("opt")) return;
     var st = t.closest(".step"), name = st.dataset.name, v = t.dataset.v;
+    iniciou();
     if (st.dataset.type === "multi") {
       t.classList.toggle("sel");
       ans.areas = [].slice.call(st.querySelectorAll(".opt.sel")).map(function(o){ return o.dataset.v; });
